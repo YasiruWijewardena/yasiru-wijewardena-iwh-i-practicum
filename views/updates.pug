@@ -1,0 +1,21 @@
+doctype html
+html 
+    head 
+        title= `${title}`
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body    
+        h1 Create New Driver
+        a(href="/") Return to the homepage
+        
+        form(method="POST")
+            label(for="name") Driver Name:
+            input(type="text" name="name" required)
+            
+            label(for="team") Team:
+            input(type="text" name="team" required)
+            
+            label(for="car_number") Car Number:
+            input(type="text" name="car_number" required)
+            
+            input(type="submit" value="Submit")
