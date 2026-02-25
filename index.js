@@ -36,5 +36,37 @@ app.get('/', async (req, res) => {
     }
 });
 
+// Show the form
+app.get('/update-cobj', (req, res) => {
+    res.render('updates', { 
+        title: 'Update Custom Object Form | Integrating With HubSpot I Practicum' 
+    });
+});
+
+// Handle the form submission
+app.post('/update-cobj', async (req, res) => {
+    const createUrl = `https://api.hubapi.com/crm/v3/objects/${OBJECT_ID}`;
+    const headers = {
+        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+        'Content-Type': 'application/json'
+    };
+
+    const newDriver = {
+        properties: {
+            "name": req.body.name,
+            "team": req.body.team,
+            "car_number": req.body.car_number
+        }
+    };
+
+    try {
+        await axios.post(createUrl, newDriver, { headers });
+        res.redirect('/');
+    } catch (error) {
+        console.error(error);
+        res.send('Error creating driver. Check console for details.');
+    }
+});
+
 // Start the server
 app.listen(3000, () => console.log('Listening on http://localhost:3000'));
